@@ -82,7 +82,6 @@ void TauvSimulationManager::BuildScenario() {
         case PoolModel::UC:
             ensure_comp_looks();
             addProps(props::AddStaticProp(*this, UCPool(), assets_path, world_T_pool));
-            
             if (getOcean() != nullptr) {
                 getOcean()->setParticles(false);
             }

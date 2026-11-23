@@ -143,6 +143,106 @@ static const auto POOL_TILE_MEDIUM_1IN = Look{"pool_tile_medium_1in",
                                               WOOLLETT_TEX + "tile_medium_1in.png",
                                               WOOLLETT_TEX + "tile_medium_1in_normal.png"};
 
+static const auto MATTE_BLACK = Look{"matte_black",
+                                              sf::Color::RGB(0.0F, 0.0F, 0.0F),
+                                              0.9F,
+                                              0.0F,
+                                              0.0F,
+                                              };   
+
+static const auto MATTE_RED = Look{"matte_red",
+                                              sf::Color::RGB(1.0F, 0.0F, 0.0F),
+                                              0.9F,
+                                              0.0F,
+                                              0.0F,
+                                              };
+
+static const auto MATTE_WHITE = Look{"matte_white",
+                                              sf::Color::RGB(0.9F, 0.9F, 0.9F),
+                                              0.9F,
+                                              0.0F,
+                                              0.0F,
+                                              };
+
+static const auto GATE_FOAM = Look{"gate_foam",
+                                              sf::Color::RGB(0.620F, 0.620F, 0.620F),
+                                              0.9F,
+                                              0.0F,
+                                              0.0F,
+                                              };
+
+static const auto GATE_SIGN_BACK = Look{"gate_sign_back",
+                                              sf::Color::RGB(0.750F, 0.750F, 0.750F),
+                                              0.9F,
+                                              0.0F,
+                                              0.0F,
+                                              };
+
+static const auto CRATE_AQUA = Look{"crate_aqua",
+                                              sf::Color::RGB(0.130, 0.300, 0.420),
+                                              0.9F,
+                                              0.0F,
+                                              0.25F,
+                                              };
+
+static const auto PVC = Look{"pvc",
+                            sf::Color::RGB(0.800F, 0.800F, 0.800F),
+                            0.8F,
+                            0.0F,
+                            0.1F,
+                            };
+
+static const std::string GATE_2026_TEX = "comp_2026/task01_gate/textures/";
+static const auto GATE_2026_SEARCH_RESCUE = Look{"gate_2026_search_rescue",
+                            sf::Color::RGB(0.800F, 0.800F, 0.800F),
+                            0.8F,
+                            0.0F,
+                            0.1F,
+                            GATE_2026_TEX + "Task1_SearchRescue.png",
+                            };
+
+static const auto GATE_2026_SURVEY_REPAIR = Look{"gate_2026_survey_repair",
+                            sf::Color::RGB(0.800F, 0.800F, 0.800F),
+                            0.8F,
+                            0.0F,
+                            0.1F,
+                            GATE_2026_TEX + "Task1_SurveyRepair.png",
+                            };
+
+static const std::string BINS_2026_TEX = "comp_2026/task03_recon/textures/";
+static const auto BINS_2026_SEARCH_RESCUE = Look{"bins_2026_search_rescue",
+                            sf::Color::RGB(0.800F, 0.800F, 0.800F),
+                            0.8F,
+                            0.0F,
+                            0.1F,
+                            BINS_2026_TEX + "Task3_Blood.png",
+                            };
+
+static const auto BINS_2026_SURVEY_REPAIR = Look{"bins_2026_survey_repair",
+                            sf::Color::RGB(0.800F, 0.800F, 0.800F),
+                            0.8F,
+                            0.0F,
+                            0.1F,
+                            BINS_2026_TEX + "Task3_Fire.png",
+                            };
+
+static const std::string BANNER_2026_TEX = "comp_2026/task04_banner/textures/";
+static const auto BANNER_2026_SURVEY_REPAIR_TL = Look{"banner_2026_survey_repair_tl",
+                            sf::Color::RGB(0.800F, 0.800F, 0.800F),
+                            0.8F,
+                            0.0F,
+                            0.1F,
+                            BANNER_2026_TEX + "Task4_survey_repair_tl.png",
+                            };
+
+static const auto BANNER_2026_SEARCH_RESCUE_TL = Look{"banner_2026_search_rescue_tl",
+                            sf::Color::RGB(0.800F, 0.800F, 0.800F),
+                            0.8F,
+                            0.0F,
+                            0.1F,
+                            BANNER_2026_TEX + "Task4_search_rescue_tl.png",
+                            };
+
 static const auto POOL_DECK_CONCRETE =
     Look{"pool_deck_concrete", sf::Color::RGB(0.72F, 0.70F, 0.66F), 0.9F, 0.0F, 0.0F};
 
@@ -157,7 +257,7 @@ static const auto LANE_STEEL =
 static const auto LANE_TENSIONER =
     Look{"lane_tensioner", sf::Color::RGB(0.90F, 0.90F, 0.88F), 0.6F, 0.0F, 0.05F};
 
-/** @brief Competition looks (Woollett pool, lane ropes), created by comp::create_looks. */
+/** @brief Competition looks (Woollett pool, lane ropes, 2026 gate), created by comp::create_looks. */
 static const auto comp_looks = std::array{
     POOL_STONE,
     POOL_TILE_BAND_5IN,
@@ -169,6 +269,19 @@ static const auto comp_looks = std::array{
     LANE_BLUE,
     LANE_STEEL,
     LANE_TENSIONER,
+    MATTE_BLACK,
+    MATTE_RED,
+    MATTE_WHITE,
+    GATE_FOAM,
+    GATE_SIGN_BACK,
+    CRATE_AQUA,
+    PVC,
+    GATE_2026_SEARCH_RESCUE,
+    GATE_2026_SURVEY_REPAIR,
+    BINS_2026_SEARCH_RESCUE,
+    BINS_2026_SURVEY_REPAIR,
+    BANNER_2026_SURVEY_REPAIR_TL,
+    BANNER_2026_SEARCH_RESCUE_TL
 };
 
 }  // namespace looks
@@ -206,7 +319,7 @@ inline props::StaticPropSpec UCPool() {
             {dir + "steel.obj", looks::OSPREY_BLUE_PROP.name},
             {dir + "tile_band_5in.obj", looks::POOL_TILE_BAND_5IN.name},
             {dir + "tile_light_1in.obj", looks::POOL_TILE_LIGHT_GRAY_1IN.name},
-             {dir + "tile_dark_1in.obj", looks::POOL_TILE_DARK_1IN.name},
+            {dir + "tile_dark_1in.obj", looks::POOL_TILE_DARK_1IN.name},
             {dir + "window_glass.obj", looks::GLASS.name},
         },
         props::collision::VisualMesh{},
@@ -233,6 +346,121 @@ inline props::StaticPropSpec WoollettPool() {
         },
         props::collision::VisualMesh{},
         materials::POOL.name,
+    };
+}
+
+enum class ItemType2026{SEARCH_RESCUE, SURVEY_REPAIR};
+
+inline props::StaticPropSpec Gate2026(std::optional<ItemType2026> onLeft = std::nullopt) {
+    if(!onLeft){
+        if((rand() & 1) == 0)
+            onLeft = ItemType2026::SEARCH_RESCUE;
+        else
+            onLeft = ItemType2026::SURVEY_REPAIR;
+    }
+
+    const std::string prefix = "comp_2026/task01_gate/by_material/Task01_Gate_SearchRescueLeft_";
+    
+    return props::StaticPropSpec{
+        "gate",
+        {
+            {prefix + "black.obj", looks::MATTE_BLACK.name},
+            {prefix + "foam_gray.obj", looks::GATE_FOAM.name},
+            {prefix + "panel_back.obj", looks::GATE_SIGN_BACK.name},
+            {prefix + "pvc_fitting.obj", looks::PVC.name},
+            {prefix + "pvc_white.obj", looks::PVC.name},
+            {prefix + "red.obj", looks::MATTE_RED.name},
+            {prefix + "sign_left.obj", (onLeft == ItemType2026::SEARCH_RESCUE) ? looks::GATE_2026_SEARCH_RESCUE.name : 
+                looks::GATE_2026_SURVEY_REPAIR.name},
+            {prefix + "sign_right.obj", (onLeft == ItemType2026::SEARCH_RESCUE) ? looks::GATE_2026_SURVEY_REPAIR.name :
+                looks::GATE_2026_SEARCH_RESCUE.name},
+        },
+        props::collision::None{},
+        materials::POOL.name,
+    };
+}
+
+inline props::StaticPropSpec Slalom2026() {
+    const std::string prefix = "comp_2026/task02_slalom/by_material/Task02_Slalom_";
+
+    return props::StaticPropSpec{
+        "slalom",
+        {
+            {prefix + "pvc_fitting.obj", looks::PVC.name},
+            {prefix + "pvc_white.obj", looks::PVC.name},
+            {prefix + "red.obj", looks::MATTE_RED.name},
+        },
+        props::collision::VisualMesh{},
+        materials::PLASTIC.name,
+    };
+}
+
+inline props::StaticPropSpec Bins2026(std::optional<ItemType2026> backRight = std::nullopt) {
+    if(!backRight){
+        if((rand() & 1) == 0)
+            backRight = ItemType2026::SEARCH_RESCUE;
+        else
+            backRight = ItemType2026::SURVEY_REPAIR;
+    }
+
+    const std::string prefix = "comp_2026/task03_recon/by_material/Task03_Recon_";
+    
+    return props::StaticPropSpec{
+        "bins",
+        {
+            {prefix + "pvc_white.obj", looks::PVC.name},
+            {prefix + "pvc_fitting.obj", looks::PVC.name},
+            {prefix + "crate_white.obj", looks::MATTE_WHITE.name},
+            {prefix + "crate_blue.obj", looks::CRATE_AQUA.name},
+            {prefix + "bin1_image.obj", (backRight == ItemType2026::SURVEY_REPAIR) ? looks::BINS_2026_SEARCH_RESCUE.name :
+                looks::BINS_2026_SURVEY_REPAIR.name},
+            {prefix + "bin2_image.obj", (backRight == ItemType2026::SURVEY_REPAIR) ? looks::BINS_2026_SURVEY_REPAIR.name :
+                looks::BINS_2026_SEARCH_RESCUE.name},
+            {prefix + "bin3_image.obj", (backRight == ItemType2026::SURVEY_REPAIR) ? looks::BINS_2026_SEARCH_RESCUE.name :
+                looks::BINS_2026_SURVEY_REPAIR.name},
+            {prefix + "bin4_image.obj", (backRight == ItemType2026::SURVEY_REPAIR) ? looks::BINS_2026_SURVEY_REPAIR.name :
+                looks::BINS_2026_SEARCH_RESCUE.name},
+        },
+        props::collision::None{},
+        materials::PLASTIC.name,
+    };
+}
+
+inline props::StaticPropSpec Banner2026(std::optional<ItemType2026> topLeft = std::nullopt) {
+    if(!topLeft){
+        if((rand() & 1) == 0)
+            topLeft = ItemType2026::SEARCH_RESCUE;
+        else
+            topLeft = ItemType2026::SURVEY_REPAIR;
+    }
+
+    const std::string prefix = "comp_2026/task04_banner/by_material/Task04_banner_";
+    
+    return props::StaticPropSpec{
+        "banner",
+        {
+            {prefix + "board_back.obj", looks::MATTE_WHITE.name},
+            {prefix + "board_front.obj", (topLeft == ItemType2026::SURVEY_REPAIR) ? looks::BANNER_2026_SURVEY_REPAIR_TL.name :
+                looks::BANNER_2026_SEARCH_RESCUE_TL.name},
+            {prefix + "pvc_fitting.obj", looks::PVC.name},
+            {prefix + "pvc_white.obj", looks::PVC.name}
+        },
+        props::collision::VisualMesh{},
+        materials::PLASTIC.name,
+    };
+}
+
+inline props::StaticPropSpec Octagon2026() {
+    const std::string prefix = "comp_2026/task05_restore/by_material/Task05_Octagon_";
+    
+    return props::StaticPropSpec{
+        "octagon",
+        {
+            {prefix + "pvc_fitting.obj", looks::PVC.name},
+            {prefix + "pvc_white.obj", looks::PVC.name},
+        },
+        props::collision::VisualMesh{},
+        materials::PLASTIC.name,
     };
 }
 
