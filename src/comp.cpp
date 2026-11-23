@@ -30,7 +30,7 @@ std::optional<int> StartSection(Scenario scenario) {
 }  // namespace
 
 void create_looks(sf::SimulationManager& sim, const std::string& assets_path) {
-    for (const auto& look : looks::all_looks) {
+    for (const auto& look : looks::comp_looks) {
         create_look(sim, look, assets_path);
     }
 }

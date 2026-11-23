@@ -13,6 +13,7 @@
 /** @brief Pool model (`--pool`). */
 enum class PoolModel {
     Basic,  ///< simple Irvine pool (assets/pool/irvine_pool.obj)
+    UC,     ///< University Center pool (assets/UC/CMU_Cohon_Pool.obj)
     Comp,   ///< Woollett competition pool (assets/comp_common/woollett)
 };
 
@@ -37,6 +38,7 @@ inline std::string ToLower(std::string s) {
 inline std::optional<PoolModel> ParsePoolModel(const std::string& value) {
     const std::string v = ToLower(value);
     if (v == "basic") return PoolModel::Basic;
+    if (v == "uc") return PoolModel::UC;
     if (v == "comp") return PoolModel::Comp;
     return std::nullopt;
 }

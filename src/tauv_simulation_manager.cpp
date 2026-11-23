@@ -17,20 +17,6 @@
 #include "tauv_sim/static_prop.h"
 #include "tauv_sim/trajectory_loader.h"
 
-namespace {
-
-/** @brief The simple Irvine pool (single mesh, no textures, exact triangle-mesh collision). */
-props::StaticPropSpec BasicPool() {
-    return props::StaticPropSpec{
-        "pool",
-        {{"pool/irvine_pool.obj", ""}},
-        props::collision::VisualMesh{},
-        materials::POOL.name,
-    };
-}
-
-}  // namespace
-
 TauvSimulationManager::TauvSimulationManager(std::string assets_path,
                                              float step_per_second,
                                              std::optional<std::string> kinematic_trajectory_path,
@@ -92,6 +78,15 @@ void TauvSimulationManager::BuildScenario() {
     switch (pool_) {
         case PoolModel::Basic:
             addProps(props::AddStaticProp(*this, BasicPool(), assets_path, world_T_pool));
+            break;
+        case PoolModel::UC:
+            ensure_comp_looks();
+            addProps(props::AddStaticProp(*this, UCPool(), assets_path, world_T_pool));
+            
+            if (getOcean() != nullptr) {
+                getOcean()->setParticles(false);
+            }
+            
             break;
         case PoolModel::Comp:
             ensure_comp_looks();

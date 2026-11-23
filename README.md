@@ -73,8 +73,11 @@ and actuators to ROS topics used by the rest of the autonomy stack.
 ### Trajectory and utility modules
 - `trajectory_loader.*`: parses YAML keyframe trajectories used in kinematic mode.
 - `util.*`: matrix and inertia conversion helpers between Stonefish and Eigen.
-- `registry.h`: shared material/look/link registries used when building the scenario. Looks may
-  reference albedo/normal-map textures (paths relative to `assets/`).
+- `registry.h`: every material, look, link name and static prop definition in one place. Looks may
+  reference albedo/normal-map textures (paths relative to `assets/`). `looks::all_looks` is created
+  for every run; `looks::comp_looks` (Woollett pool, lane ropes) is created by `comp::create_looks`.
+  Prop specs: `BasicPool()`, `UCPool()`, `WoollettPool()` (plus the `WOOLLETT_*` basin dimensions)
+  and `LaneRope(name)` (capsule collider).
 
 ### World setup: `scenario.h`, `spawn.h`, `static_prop.*`, `comp.*`
 - `scenario.h`: the `PoolModel` / `Scenario` options and their CLI parsing. `BuildScenario` switches
@@ -85,7 +88,7 @@ and actuators to ROS topics used by the rest of the autonomy stack.
   `create_looks`, `setup_woollett_pool` (pool + no suspended particles) and `setup_2026_scenario`
   (course props + optional start frame).
 
-### Static props: `static_prop.*` and competition data: `comp.h`
+### Static props: `static_prop.*` and competition layouts: `comp.h`
 - Stonefish gives each mesh one look and ignores `.mtl` files, so multi-material models are used as
   their per-material exports (`<model dir>/by_material/<model>_<material>.obj`).
 - `props::AddStaticProp` adds a prop's visual parts plus one collision description, chosen per prop:
@@ -93,8 +96,7 @@ and actuators to ROS topics used by the rest of the autonomy stack.
   `Box`, `Cylinder`, `Sphere`, `Capsule` (invisible primitives), or `None`.
 - Visual-only parts are excluded from contacts and sensor raycasts (DVL) via Bullet collision group 0.
 - `static_prop.*` (namespace `props`) is generic and can build any prop.
-- `comp.h` (namespace `comp`) holds the RoboSub-specific data: competition looks, `WoollettPool()`,
-  `LaneRope(...)` (capsule collider), `WoollettQuarterDividers()` (three 75 ft ropes parallel to
+- `comp.h` (namespace `comp`) places the `registry.h` props for RoboSub: `WoollettQuarterDividers()` (three 75 ft ropes parallel to
   the short edge at x = -12.5, 0, +12.5 m, splitting the pool into four 12.5 m sections),
   `Comp2026Props()` (every comp2026 prop) and `Comp2026StartPose(section)`.
 
